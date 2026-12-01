@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: a la izquierda el nombre del plugin y sus dos frases de valor; a la derecha un registro de instrucción técnica de seguridad cuyo campo de instructor está vacío y marcado con SB-005 y SB-006, con las tres personas instruidas casadas una a una con tres firmas; junto a él el resultado de la ejecución: 2 incidencias (error 0, warn 2, info 0) y 5 omitidas (columnas sin configurar, oficios sin aportar, nombres coincidentes, fechas en orden, tres términos presentes)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: a la izquierda el nombre del plugin y sus dos frases de valor; a la derecha un registro de instrucción técnica de seguridad cuyo campo de instructor está vacío y marcado con SB-005 y SB-006, con las tres personas instruidas casadas una a una con tres firmas; junto a él el resultado de la ejecución: 2 incidencias (error 0, warn 2, info 0) y 5 omitidas (columnas sin configurar, oficios sin aportar, nombres coincidentes, fechas en orden, tres términos presentes)">
 </picture>
 
 # dsh-safety-brief-check
@@ -47,11 +47,11 @@ No decide si el contenido de la instrucción fue suficiente, si apuntó a los pe
 - **Qué devuelve**: una lista de «qué regla, qué columna, qué difiere y cómo corregirlo»; cada comprobación que no pudo ejecutarse se enumera en `skipped` con su motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-safety-brief-check: a la izquierda los campos BriefInput normalizados de un registro (instructor vacío) y el trabajo de parse.ts (alias de columnas, división de listas, recorte de espacios); en el centro las siete reglas SB-001..SB-007 en el orden del paquete, cada una con los campos que lee, su gravedad y su salida; a la derecha el informe: issues[] con dos entradas (SB-005, SB-006) y skipped[] con cinco (SB-001 sin configurar, SB-004 sin workTrades, SB-002/003/007 sin diferencias); al pie, los topes de gravedad (direct → error, derived-from-principle → como máximo warn, institutional-configuration → como máximo info) y la nota de que skipped no equivale a aprobado)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-safety-brief-check: a la izquierda los campos BriefInput normalizados de un registro (instructor vacío) y el trabajo de parse.ts (alias de columnas, división de listas, recorte de espacios); en el centro las siete reglas SB-001..SB-007 en el orden del paquete, cada una con los campos que lee, su gravedad y su salida; a la derecha el informe: issues[] con dos entradas (SB-005, SB-006) y skipped[] con cinco (SB-001 sin configurar, SB-004 sin workTrades, SB-002/003/007 sin diferencias); al pie, los topes de gravedad (direct → error, derived-from-principle → como máximo warn, institutional-configuration → como máximo info) y la nota de que skipped no equivale a aprobado)">
 </picture>
 
-![dsh-safety-brief-check: ejecución real de terminal](docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

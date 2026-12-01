@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-safety-brief-check-hero-zh-light.webp" width="100%" alt="dsh-safety-brief-check 配图：左列是插件名、两行价值句与「只读材料、不联网、不调用模型、不写盘」的边界；右侧是一份安全技术交底记录——交底人一栏为空，标出 SB-005 与 SB-006；三名被交底人与三条签字逐一相符；旁边是本次运行结果：issues 2 条（error 0、warn 2、info 0），skipped 5 条（栏目未配置、未提供工种、名单相符、日期在先、三词齐备）">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-zh-light.webp" width="100%" alt="dsh-safety-brief-check 配图：左列是插件名、两行价值句与「只读材料、不联网、不调用模型、不写盘」的边界；右侧是一份安全技术交底记录——交底人一栏为空，标出 SB-005 与 SB-006；三名被交底人与三条签字逐一相符；旁边是本次运行结果：issues 2 条（error 0、warn 2、info 0），skipped 5 条（栏目未配置、未提供工种、名单相符、日期在先、三词齐备）">
 </picture>
 
 # dsh-safety-brief-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-safety-brief-check
 
 ## 它是什么
 
-![dsh-safety-brief-check 真实终端运行](docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -53,8 +53,8 @@ dsh plugin --profile <name> add dsh-safety-brief-check
 - **它交什么**：一份「哪一条、哪一栏、差什么、怎么补」的清单；没能执行的检查逐条列入 `skipped` 并写明原因。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="dsh-safety-brief-check 结构图：左侧是一份交底记录归一化后的 BriefInput 字段（交底人为空）与 parse.ts 的列名别名、名单切分和去空白；中间是 7 条规则（SB-001..SB-007）按规则包顺序逐条列出读取的字段、严重级与出口；右侧是 report——issues[] 收 2 条（SB-005、SB-006），skipped[] 收 5 条（SB-001 未配置、SB-004 未提供工种、SB-002 与 SB-003 与 SB-007 无差异）；底部注明严重级封顶与「skipped 不等于通过」">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="dsh-safety-brief-check 结构图：左侧是一份交底记录归一化后的 BriefInput 字段（交底人为空）与 parse.ts 的列名别名、名单切分和去空白；中间是 7 条规则（SB-001..SB-007）按规则包顺序逐条列出读取的字段、严重级与出口；右侧是 report——issues[] 收 2 条（SB-005、SB-006），skipped[] 收 5 条（SB-001 未配置、SB-004 未提供工种、SB-002 与 SB-003 与 SB-007 无差异）；底部注明严重级封顶与「skipped 不等于通过」">
 </picture>
 
 ## 三步上手

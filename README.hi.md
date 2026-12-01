@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: बाईं ओर प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाईं ओर एक सुरक्षा तकनीकी ब्रीफिंग रजिस्टर जिसका ब्रीफर कक्ष खाली है और SB-005 तथा SB-006 से चिह्नित है, और तीनों ब्रीफ किए गए व्यक्ति तीन हस्ताक्षरों से एक-एक करके मेल खाते हैं; उसके पास इस बार के चलाने का परिणाम: 2 issue (error 0, warn 2, info 0) और 5 skipped (कॉलम कॉन्फ़िगर नहीं, ट्रेड नहीं दिए, नाम मेल खाते, तारीखें क्रम में, तीनों शब्द मौजूद)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: बाईं ओर प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाईं ओर एक सुरक्षा तकनीकी ब्रीफिंग रजिस्टर जिसका ब्रीफर कक्ष खाली है और SB-005 तथा SB-006 से चिह्नित है, और तीनों ब्रीफ किए गए व्यक्ति तीन हस्ताक्षरों से एक-एक करके मेल खाते हैं; उसके पास इस बार के चलाने का परिणाम: 2 issue (error 0, warn 2, info 0) और 5 skipped (कॉलम कॉन्फ़िगर नहीं, ट्रेड नहीं दिए, नाम मेल खाते, तारीखें क्रम में, तीनों शब्द मौजूद)">
 </picture>
 
 # dsh-safety-brief-check
@@ -47,11 +47,11 @@ dsh plugin --profile <name> add dsh-safety-brief-check
 - **यह क्या देता है**: «कौन-सा नियम, कौन-सा कॉलम, क्या अंतर है, कैसे सुधारें» की सूची; हर वह जाँच जो नहीं चल सकी, `skipped` में कारण के साथ दर्ज होती है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="dsh-safety-brief-check की संरचना: बाईं ओर एक रजिस्टर के सामान्यीकृत BriefInput फ़ील्ड (ब्रीफर खाली) और parse.ts का काम (कॉलम alias, सूची विभाजन, स्पेस हटाना); बीच में सात नियम SB-001..SB-007 पैक क्रम में, हर एक अपने पढ़े जाने वाले फ़ील्ड, गंभीरता और निकास के साथ; दाईं ओर रिपोर्ट: issues[] में दो (SB-005, SB-006) और skipped[] में पाँच (SB-001 कॉन्फ़िगर नहीं, SB-004 workTrades नहीं, SB-002/003/007 में कोई अंतर नहीं); तल पर गंभीरता की सीमाएँ (direct → error, derived-from-principle → अधिकतम warn, institutional-configuration → अधिकतम info) और यह टिप्पणी कि skipped का अर्थ पास नहीं है)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="dsh-safety-brief-check की संरचना: बाईं ओर एक रजिस्टर के सामान्यीकृत BriefInput फ़ील्ड (ब्रीफर खाली) और parse.ts का काम (कॉलम alias, सूची विभाजन, स्पेस हटाना); बीच में सात नियम SB-001..SB-007 पैक क्रम में, हर एक अपने पढ़े जाने वाले फ़ील्ड, गंभीरता और निकास के साथ; दाईं ओर रिपोर्ट: issues[] में दो (SB-005, SB-006) और skipped[] में पाँच (SB-001 कॉन्फ़िगर नहीं, SB-004 workTrades नहीं, SB-002/003/007 में कोई अंतर नहीं); तल पर गंभीरता की सीमाएँ (direct → error, derived-from-principle → अधिकतम warn, institutional-configuration → अधिकतम info) और यह टिप्पणी कि skipped का अर्थ पास नहीं है)">
 </picture>
 
-![dsh-safety-brief-check का असली टर्मिनल रन](docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: the plugin name and its two value lines on the left; on the right one safety briefing record whose briefer cell is empty and tagged SB-005 and SB-006, with all three recipients matched by three signatures; beside it the run — 2 issues (error 0, warn 2, info 0) and 5 skipped (columns unset, trades unset, names matched, dates ordered, terms present)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: the plugin name and its two value lines on the left; on the right one safety briefing record whose briefer cell is empty and tagged SB-005 and SB-006, with all three recipients matched by three signatures; beside it the run — 2 issues (error 0, warn 2, info 0) and 5 skipped (columns unset, trades unset, names matched, dates ordered, terms present)">
 </picture>
 
 # dsh-safety-brief-check
@@ -49,8 +49,8 @@ It does not judge whether the briefing content was adequate, whether it targeted
 - **What it returns**: a "which rule, which column, what differs, how to fix it" list; every check that could not run is listed in `skipped` with its reason.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="dsh-safety-brief-check structure: on the left the normalised BriefInput fields of one briefing record (briefer empty) plus parse.ts column aliases, name splitting and trimming; in the middle the seven rules SB-001..SB-007 in pack order, each listing the fields it reads, its severity and its exit; on the right the report — issues[] holds two (SB-005, SB-006) and skipped[] holds five (SB-001 unset, SB-004 no workTrades, SB-002/003/007 no difference); the footer notes the severity caps (direct → error, derived-from-principle → at most warn, institutional-configuration → at most info) and that skipped is not a pass)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="dsh-safety-brief-check structure: on the left the normalised BriefInput fields of one briefing record (briefer empty) plus parse.ts column aliases, name splitting and trimming; in the middle the seven rules SB-001..SB-007 in pack order, each listing the fields it reads, its severity and its exit; on the right the report — issues[] holds two (SB-005, SB-006) and skipped[] holds five (SB-001 unset, SB-004 no workTrades, SB-002/003/007 no difference); the footer notes the severity caps (direct → error, derived-from-principle → at most warn, institutional-configuration → at most info) and that skipped is not a pass)">
 </picture>
 
 ## Three-step setup
@@ -129,7 +129,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ### Examples
 
-![dsh-safety-brief-check: real terminal run](docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

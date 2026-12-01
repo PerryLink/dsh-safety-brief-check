@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: à esquerda o nome do plugin e as suas duas frases de valor; à direita um registo de instrução técnica de segurança cujo campo de instrutor está vazio e marcado com SB-005 e SB-006, com as três pessoas instruídas emparelhadas uma a uma com três assinaturas; ao lado, o resultado da execução: 2 ocorrências (error 0, warn 2, info 0) e 5 omitidas (colunas por configurar, ofícios por fornecer, nomes coincidentes, datas em ordem, três termos presentes)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: à esquerda o nome do plugin e as suas duas frases de valor; à direita um registo de instrução técnica de segurança cujo campo de instrutor está vazio e marcado com SB-005 e SB-006, com as três pessoas instruídas emparelhadas uma a uma com três assinaturas; ao lado, o resultado da execução: 2 ocorrências (error 0, warn 2, info 0) e 5 omitidas (colunas por configurar, ofícios por fornecer, nomes coincidentes, datas em ordem, três termos presentes)">
 </picture>
 
 # dsh-safety-brief-check
@@ -47,11 +47,11 @@ Não decide se o conteúdo da instrução foi suficiente, se visou os perigos ce
 - **O que recebe**: uma lista de «que regra, que coluna, o que difere e como corrigir»; cada verificação que não pôde ser executada é enumerada em `skipped` com o motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-safety-brief-check: à esquerda os campos BriefInput normalizados de um registo (instrutor vazio) e o trabalho do parse.ts (alias de colunas, divisão de listas, corte de espaços); ao centro as sete regras SB-001..SB-007 pela ordem do pacote, cada uma com os campos que lê, a sua gravidade e a sua saída; à direita o relatório: issues[] com duas entradas (SB-005, SB-006) e skipped[] com cinco (SB-001 sem configuração, SB-004 sem workTrades, SB-002/003/007 sem diferenças); no rodapé, os limites de gravidade (direct → error, derived-from-principle → no máximo warn, institutional-configuration → no máximo info) e a nota de que skipped não equivale a aprovado)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-safety-brief-check: à esquerda os campos BriefInput normalizados de um registo (instrutor vazio) e o trabalho do parse.ts (alias de colunas, divisão de listas, corte de espaços); ao centro as sete regras SB-001..SB-007 pela ordem do pacote, cada uma com os campos que lê, a sua gravidade e a sua saída; à direita o relatório: issues[] com duas entradas (SB-005, SB-006) e skipped[] com cinco (SB-001 sem configuração, SB-004 sem workTrades, SB-002/003/007 sem diferenças); no rodapé, os limites de gravidade (direct → error, derived-from-principle → no máximo warn, institutional-configuration → no máximo info) e a nota de que skipped não equivale a aprovado)">
 </picture>
 
-![dsh-safety-brief-check: execução real de terminal](docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 
