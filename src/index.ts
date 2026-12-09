@@ -76,7 +76,6 @@ async function readMaterial(file: string | undefined, material: string | undefin
 export function apply(ctx: Context, config: ConfigShape): () => void {
   return ctx.tools.register(
     defineTool({
-      deferLoading: true,
       name: TOOL_NAME,
       description:
         '安全技术交底记录要素齐备性与签字闭环核对（依据公开的安全生产法规与检查标准，仅提示差异，不作出定性结论）本工具只列出材料与所引条款之间的字面差异，供人工复核，不作出任何定性结论。' +
