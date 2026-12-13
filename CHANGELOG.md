@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.19] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `safety_brief_check` output on `samples/quickstart/input/SB-001-unsafe.json` (0 errors · 2 warnings · 0 references; SB-005 missing 交底人, SB-006 no signature slot for the briefer, cited to GB 50870-2013 §8.2.1 and JGJ 59-2011 §3.1.3; 5 checks skipped). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. `package.json#files` ships the new png; README version lines synced to 0.2.19. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.18] - 2026-12-13
 
 ### Changed

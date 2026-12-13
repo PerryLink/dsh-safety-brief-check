@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: a la izquierda el nombre del plugin y sus dos frases de valor; a la derecha un registro de instrucción técnica de seguridad cuyo campo de instructor está vacío y marcado con SB-005 y SB-006, con las tres personas instruidas casadas una a una con tres firmas; junto a él el resultado de la ejecución: 2 incidencias (error 0, warn 2, info 0) y 5 omitidas (columnas sin configurar, oficios sin aportar, nombres coincidentes, fechas en orden, tres términos presentes)">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-safety-brief-check: la llamada safety_brief_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de comprobación del acta de instrucción técnica de seguridad (totales: 0 errores · 2 avisos · 0 referencias; SB-005: falta el 交底人 / instructor; SB-006: no hay casilla de firma del instructor, citando GB 50870-2013 §8.2.1 y JGJ 59-2011 §3.1.3; 5 comprobaciones más no se ejecutaron)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>safety_brief_check</code> — la ruta absoluta del acta de instrucción técnica de muestra como entrada y el informe Markdown real de comprobación como salida (totales: 0 errores · 2 avisos · 0 referencias; SB-005: falta el 交底人 / instructor; SB-006: no hay casilla de firma del instructor, citando GB 50870-2013 §8.2.1 y JGJ 59-2011 §3.1.3; 5 comprobaciones más no se ejecutaron). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-safety-brief-check
+
+Versión actual `0.2.19`.
 
 **Comprueba un registro de instrucción técnica de seguridad y obtiene la lista exacta de qué regla, qué columna, qué difiere y cómo corregirlo: el veredicto queda en manos del revisor.**
 
@@ -399,6 +400,8 @@ Este plugin es **guiado por datos**: `src/model.ts` declara la forma del registr
 node samples/quickstart/run.mjs --json
 # => {"tool":"safety_brief_check","issueCount":2,"summary":{"error":0,"warn":2,"info":0},"skippedCount":5}
 ```
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 La entrada del ejemplo está en `samples/quickstart/input/`, la salida esperada en `samples/quickstart/expected/result.json` y la captura en `docs/assets/quickstart.png`. Las imágenes del README las genera un programa, [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — las bandas hero con Pillow (zh/en × claro/oscuro, cuatro archivos WebP) y la figura de estructura como SVG escrito a mano (flow-v5, claro/oscuro) — y se pueden volver a ejecutar sin riesgo; el diagrama de flujo de una sola versión, el hero y la demo antiguos permanecen en `docs/assets/` para enlaces externos, y los README solo referencian el nuevo hero y el par flow-v5.
 

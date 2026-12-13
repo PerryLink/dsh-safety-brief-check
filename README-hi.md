@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: बाईं ओर प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाईं ओर एक सुरक्षा तकनीकी ब्रीफिंग रजिस्टर जिसका ब्रीफर कक्ष खाली है और SB-005 तथा SB-006 से चिह्नित है, और तीनों ब्रीफ किए गए व्यक्ति तीन हस्ताक्षरों से एक-एक करके मेल खाते हैं; उसके पास इस बार के चलाने का परिणाम: 2 issue (error 0, warn 2, info 0) और 5 skipped (कॉलम कॉन्फ़िगर नहीं, ट्रेड नहीं दिए, नाम मेल खाते, तारीखें क्रम में, तीनों शब्द मौजूद)">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png" width="100%" alt="dsh-safety-brief-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में safety_brief_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और सुरक्षा तकनीकी ब्रीफ़िंग जाँच रिपोर्ट (कुल: 0 त्रुटि · 2 चेतावनी · 0 संदर्भ; SB-005: 交底人 / ब्रीफ़र अनुपस्थित; SB-006: ब्रीफ़र के हस्ताक्षर का स्थान नहीं, GB 50870-2013 §8.2.1 और JGJ 59-2011 §3.1.3 के आधार पर; 5 और जाँचें नहीं चलीं)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>safety_brief_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना सुरक्षा तकनीकी ब्रीफ़िंग रिकॉर्ड का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (कुल: 0 त्रुटि · 2 चेतावनी · 0 संदर्भ; SB-005: 交底人 / ब्रीफ़र अनुपस्थित; SB-006: ब्रीफ़र के हस्ताक्षर का स्थान नहीं, GB 50870-2013 §8.2.1 और JGJ 59-2011 §3.1.3 के आधार पर; 5 और जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-safety-brief-check
+
+वर्तमान संस्करण `0.2.19`।
 
 **एक सुरक्षा तकनीकी ब्रीफिंग रजिस्टर की जाँच करें और ठीक-ठीक वह सूची पाएँ कि कौन-सा नियम, कौन-सा कॉलम, क्या अंतर है और कैसे सुधारें — निर्णय समीक्षक के पास रहता है।**
 
@@ -399,6 +400,8 @@ pnpm pack                                           # प्रकाशित t
 node samples/quickstart/run.mjs --json
 # => {"tool":"safety_brief_check","issueCount":2,"summary":{"error":0,"warn":2,"info":0},"skippedCount":5}
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में और स्क्रीनशॉट `docs/assets/quickstart.png` में है। README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से कार्यक्रमपूर्वक बनती हैं — hero बैनर Pillow से (zh/en × लाइट/डार्क, चार WebP फ़ाइलें) और संरचना चित्र हाथ से लिखे SVG से (flow-v5, लाइट/डार्क) — और दोबारा चलाना सुरक्षित है; पुराना एक-संस्करण प्रवाह-चित्र, hero और डेमो बाहरी लिंक के लिए `docs/assets/` में रहते हैं, और README केवल नए hero और flow-v5 जोड़े का संदर्भ देते हैं।
 

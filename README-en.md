@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: the plugin name and its two value lines on the left; on the right one safety briefing record whose briefer cell is empty and tagged SB-005 and SB-006, with all three recipients matched by three signatures; beside it the run — 2 issues (error 0, warn 2, info 0) and 5 skipped (columns unset, trades unset, names matched, dates ordered, terms present)">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png" width="100%" alt="dsh-safety-brief-check real tool-result card: the safety_brief_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real safety-technical-briefing check report (totals: 0 errors · 2 warnings · 0 references; SB-005: the record has no 交底人 / briefer; SB-006: no signature slot for the briefer, citing GB 50870-2013 §8.2.1 and JGJ 59-2011 §3.1.3; 5 further checks were not run)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>safety_brief_check</code> tool result — the absolute path of the sample safety-technical-briefing record as input and the tool's genuine Markdown check report as output (totals: 0 errors · 2 warnings · 0 references; SB-005: the record has no 交底人 / briefer; SB-006: no signature slot for the briefer, citing GB 50870-2013 §8.2.1 and JGJ 59-2011 §3.1.3; 5 further checks were not run). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-safety-brief-check
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check one safety technical briefing record and get back the exact "which rule, which column, what differs, how to fix it" list — the verdict stays with the reviewer.**
 
@@ -401,6 +400,8 @@ This plugin is **data-driven**: `src/model.ts` declares the record shape, the sh
 node samples/quickstart/run.mjs --json
 # => {"tool":"safety_brief_check","issueCount":2,"summary":{"error":0,"warn":2,"info":0},"skippedCount":5}
 ```
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The sample input lives in `samples/quickstart/input/`, the expected output in `samples/quickstart/expected/result.json`, and the screenshot in `docs/assets/quickstart.png`. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banners with Pillow (zh/en × light/dark, four WebP files) and the structure figure as hand-written SVG (flow-v5, light/dark) — and are safe to re-run; the older single-skin flow diagram, hero and demo assets stay in `docs/assets/` for external deep links, and the READMEs reference only the new hero and flow-v5 pair.
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-zh-light.webp" width="100%" alt="dsh-safety-brief-check 配图：左列是插件名、两行价值句与「只读材料、不联网、不调用模型、不写盘」的边界；右侧是一份安全技术交底记录——交底人一栏为空，标出 SB-005 与 SB-006；三名被交底人与三条签字逐一相符；旁边是本次运行结果：issues 2 条（error 0、warn 2、info 0），skipped 5 条（栏目未配置、未提供工种、名单相符、日期在先、三词齐备）">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png" width="100%" alt="dsh-safety-brief-check 真实工具结果卡片：DeepSeek Harness Web UI 中 safety_brief_check 工具调用展开后的输入参数与工具真实返回的安全技术交底记录核对报告（统计：错误 0 · 提示 2 · 参考 0；SB-005：交底记录缺少「交底人」；SB-006：没有「交底人」的签字位置，依据 GB 50870-2013 第8.2.1条 与 JGJ 59-2011 第3.1.3条；另有 5 项检查未执行）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>safety_brief_check</code> 工具结果的真实渲染——输入是样例安全技术交底记录的绝对路径，输出是工具真实返回的 Markdown 核对报告（统计：错误 0 · 提示 2 · 参考 0；SB-005：交底记录缺少「交底人」；SB-006：没有「交底人」的签字位置，依据《建筑施工安全技术统一规范》GB 50870-2013 第8.2.1条 与《建筑施工安全检查标准》JGJ 59-2011 第3.1.3条；另有 5 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-safety-brief-check
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **核完一份安全技术交底记录，直接拿到「哪一条、哪一栏、差什么、怎么补」的清单——结论留给审核人。**
 
@@ -399,6 +398,8 @@ pnpm pack                                           # 发布 tarball
 node samples/quickstart/run.mjs --json
 # => {"tool":"safety_brief_check","issueCount":2,"summary":{"error":0,"warn":2,"info":0},"skippedCount":5}
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow（中文/英文 × 深浅共四张 WebP），结构图用手写 SVG（flow-v5 深浅两版）——可重复执行；旧的单版流程图、hero 与演示图保留在 `docs/assets/` 供外链使用，README 只引用新的 hero 与 flow-v5。
 

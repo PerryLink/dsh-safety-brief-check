@@ -12,5 +12,37 @@
     "alt": "Animated dsh-safety-brief-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-safety-brief-check real tool-result card: the safety_brief_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real safety-technical-briefing check report (totals: 0 errors · 2 warnings · 0 references; SB-005: the record has no 交底人 / briefer; SB-006: no signature slot for the briefer, citing GB 50870-2013 §8.2.1 and JGJ 59-2011 §3.1.3; 5 further checks were not run)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the safety_brief_check tool result from a fixture session built with the plugin's real output on samples/quickstart/input/SB-001-unsafe.json (2 warnings: SB-005 missing 交底人 / briefer, SB-006 no signature slot for the briefer, cited to GB 50870-2013 §8.2.1 and JGJ 59-2011 §3.1.3; 5 checks skipped). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:20:54.360Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-s/toolview-safety-brief-check-20261213/session.v4.jsonl",
+    "session_id": "toolview-safety-brief-check-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-s/scripts/capture-real.mjs <token-url-file> toolview-safety-brief-check-20261213 safety_brief_check docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"safety_brief_check\"]",
+      "card_state_ok": "[data-tool=\"safety_brief_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"safety_brief_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"safety_brief_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"safety_brief_check\" and the absolute sample path",
+      "output section is the tool's real render() text, starting with \"# dsh-safety-brief-check 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 2 · 参考 0\", \"## 差异明细\" and \"### warn（2 条）\"",
+      "output contains \"`SB-005` 交底记录缺少 交底人\" and \"`SB-006` 交底记录没有 交底人 的签字位置\", citing GB 50870-2013 §8.2.1 and JGJ 59-2011 §3.1.3",
+      "output contains \"以下 5 项检查未执行\" (incl. SB-001) and the disclaimer",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "fe1002b8658990c5845dbe4cbadf0ec0c001835960ee686a3696fc8f5987e54d",
+    "image_bytes": 105580
   }
 ]

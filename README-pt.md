@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-hero-en-light.webp" width="100%" alt="dsh-safety-brief-check: à esquerda o nome do plugin e as suas duas frases de valor; à direita um registo de instrução técnica de segurança cujo campo de instrutor está vazio e marcado com SB-005 e SB-006, com as três pessoas instruídas emparelhadas uma a uma com três assinaturas; ao lado, o resultado da execução: 2 ocorrências (error 0, warn 2, info 0) e 5 omitidas (colunas por configurar, ofícios por fornecer, nomes coincidentes, datas em ordem, três termos presentes)">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-safety-brief-check: a chamada safety_brief_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de verificação da ficha de instrução técnica de segurança (totais: 0 erros · 2 avisos · 0 referências; SB-005: falta o 交底人 / instrutor; SB-006: não há campo de assinatura do instrutor, citando GB 50870-2013 §8.2.1 e JGJ 59-2011 §3.1.3; 5 verificações adicionais não correram)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>safety_brief_check</code> — o caminho absoluto da ficha de instrução técnica de amostra como entrada e o relatório Markdown real de verificação como saída (totais: 0 erros · 2 avisos · 0 referências; SB-005: falta o 交底人 / instrutor; SB-006: não há campo de assinatura do instrutor, citando GB 50870-2013 §8.2.1 e JGJ 59-2011 §3.1.3; 5 verificações adicionais não correram). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-safety-brief-check
+
+Versão atual `0.2.19`.
 
 **Verifica um registo de instrução técnica de segurança e recebe a lista exata de que regra, que coluna, o que difere e como corrigir — o veredito fica com o revisor.**
 
@@ -399,6 +400,8 @@ Este plugin é **guiado por dados**: `src/model.ts` declara a forma do registo, 
 node samples/quickstart/run.mjs --json
 # => {"tool":"safety_brief_check","issueCount":2,"summary":{"error":0,"warn":2,"info":0},"skippedCount":5}
 ```
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 A entrada do exemplo está em `samples/quickstart/input/`, a saída esperada em `samples/quickstart/expected/result.json` e a captura em `docs/assets/quickstart.png`. As imagens do README são geradas por programa, [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — as faixas hero com Pillow (zh/en × claro/escuro, quatro ficheiros WebP) e a figura de estrutura como SVG escrito à mão (flow-v5, claro/escuro) — e podem ser executadas de novo sem risco; o diagrama de fluxo de uma só versão, o hero e a demo antigos ficam em `docs/assets/` para ligações externas, e os README só referenciam o novo hero e o par flow-v5.
 
