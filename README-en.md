@@ -7,7 +7,7 @@
 
 # dsh-safety-brief-check
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Check one safety technical briefing record and get back the exact "which rule, which column, what differs, how to fix it" list â€” the verdict stays with the reviewer.**
 
@@ -129,9 +129,9 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market â†
 
 ### Examples
 
-![dsh-safety-brief-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one. The first row is the detailed walkthrough, the rest are short cases.
 

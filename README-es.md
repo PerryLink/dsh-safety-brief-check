@@ -51,9 +51,9 @@ No decide si el contenido de la instrucción fue suficiente, si apuntó a los pe
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-safety-brief-check: a la izquierda los campos BriefInput normalizados de un registro (instructor vacío) y el trabajo de parse.ts (alias de columnas, división de listas, recorte de espacios); en el centro las siete reglas SB-001..SB-007 en el orden del paquete, cada una con los campos que lee, su gravedad y su salida; a la derecha el informe: issues[] con dos entradas (SB-005, SB-006) y skipped[] con cinco (SB-001 sin configurar, SB-004 sin workTrades, SB-002/003/007 sin diferencias); al pie, los topes de gravedad (direct → error, derived-from-principle → como máximo warn, institutional-configuration → como máximo info) y la nota de que skipped no equivale a aprobado)">
 </picture>
 
-![dsh-safety-brief-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 
@@ -133,7 +133,7 @@ Todos los plugins de PerryLink están en el mercado integrado de DSH Desktop: **
 
 Estos son los puntos de entrada reales del plugin; instálelo una vez y llame a uno. La primera fila es el caso detallado y las demás son casos breves.
 
-La salida siguiente es la ejecución real del plugin sobre su propio fixture de prueba `SB-002`, no un montaje; el paquete de reglas tampoco inventa citas: cada hallazgo nombra la cláusula en la que se apoya y si su `excerpt` es una cita literal o una inferencia de principio.
+La salida siguiente es la mockup ilustrativo (salida real renderizada) del plugin sobre su propio fixture de prueba `SB-002`, no un montaje; el paquete de reglas tampoco inventa citas: cada hallazgo nombra la cláusula en la que se apoya y si su `excerpt` es una cita literal o una inferencia de principio.
 
 **Ejemplo detallado** — herramienta `safety_brief_check`, entrada:
 

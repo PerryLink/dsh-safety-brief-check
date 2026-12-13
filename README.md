@@ -7,7 +7,7 @@
 
 # dsh-safety-brief-check
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **核完一份安全技术交底记录，直接拿到「哪一条、哪一栏、差什么、怎么补」的清单——结论留给审核人。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-safety-brief-check
 
 ## 它是什么
 
-![dsh-safety-brief-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
+![dsh-safety-brief-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-safety-brief-check/main/docs/assets/dsh-safety-brief-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-safety-brief-check` 读取一份**安全技术交底记录**——表头字段、被交底人与签字两份名单、工种列表——核对这份记录自身的齐备与闭环：本机构表式要求的栏目是否填写、被交底人是否都在签字名单中出现且无人重复签字、交底日期是否不晚于施工日期、实际参建工种是否出现在交底记录的工种列表中、记录是否写明工程部位与交底人、是否留有交底人、被交底人、专职安全员三方签字的位置、交底内容是否涉及危险因素、操作规程与应急措施。
 
