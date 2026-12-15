@@ -41,7 +41,7 @@ export interface BriefInput {
 
 /** Column names recognised as each field, in priority order. */
 export const COLUMNS = {
-  project: ['工程名称', '单位工程', '分部工程', '工程部位', '部位', 'project'],
+  project: ['工程名称', '单位工程', '分部工程', '工程部位', '部位', 'project', 'subject'],
   briefedAt: ['交底日期', '交底时间', '日期', 'briefedAt'],
   workStartAt: ['施工日期', '开工日期', '计划开始日期', 'workStartAt'],
   briefer: ['交底人', '交底人签字', '技术交底人', 'briefer'],

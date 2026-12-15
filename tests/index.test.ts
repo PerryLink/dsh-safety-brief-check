@@ -276,6 +276,50 @@ describe('chronology', () => {
   })
 })
 
+describe('regressions: nested rule params, selection and field aliases', () => {
+  it('runs SB-007 from the shipped pack without configuration overrides', async () => {
+    const ruleset = await loadPack()
+    const material = await readFile(join(fixturesRoot, 'SB-007', 'SB-007-unsafe.json'), 'utf8')
+    const report = runCheck(parseMaterial(material, 'SB-007-unsafe.json'), ruleset, runOptions())
+    const issue = issuesOf(report, 'SB-007')[0]
+    expect(issue?.found).toContain('未出现')
+    expect(report.skipped.find((entry) => entry.rule === 'SB-007')).toBeUndefined()
+  })
+
+  it('does not execute disabled or unselected rules', async () => {
+    const ruleset = await loadPack()
+    const material = JSON.stringify({ ...GOOD, 交底日期: '2026-03-13' })
+    const disabled = runCheck(parseMaterial(material, 'inline'), ruleset, runOptions({ disabledRules: ['SB-003'] }))
+    expect(issuesOf(disabled, 'SB-003')).toHaveLength(0)
+    const selected = runCheck(parseMaterial(material, 'inline'), ruleset, runOptions({ onlyRules: ['SB-001'] }))
+    expect(selected.issues).toHaveLength(0)
+  })
+
+  it('does not list an executed-clean rule as skipped', async () => {
+    const ruleset = await loadPack()
+    const report = runCheck(parseMaterial(JSON.stringify(GOOD), 'inline'), ruleset, runOptions())
+    expect(report.skipped.find((entry) => entry.rule === 'SB-002')).toBeUndefined()
+    expect(report.skipped.find((entry) => entry.rule === 'SB-003')).toBeUndefined()
+  })
+
+  it('honours the subject and 接受交底人 aliases', async () => {
+    const ruleset = await loadPack()
+    const material = JSON.stringify({
+      subject: '某工程',
+      briefer: '张工',
+      交底人: '张工',
+      接受交底人: '李四',
+      签字: '李四',
+      专职安全员: '王工',
+      交底日期: '2026-03-10',
+      施工日期: '2026-03-12',
+    })
+    const report = runCheck(parseMaterial(material, 'inline'), ruleset, runOptions())
+    expect(issuesOf(report, 'SB-005')).toHaveLength(0)
+    expect(issuesOf(report, 'SB-006')).toHaveLength(0)
+  })
+})
+
 describe('skipped reporting', () => {
   it('admits that the field list is not configured', async () => {
     const report = await runFixture(JSON.stringify(GOOD), 'inline')

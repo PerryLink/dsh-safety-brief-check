@@ -17,8 +17,25 @@ import { paramStrings, ruleById } from './shared/ruleset.ts'
 import { issueId, makeReport } from './shared/report.ts'
 import { parseWallClock } from './shared/datetime.ts'
 import type { Issue, Locator, Report, Skipped } from './shared/report.ts'
-import type { Ruleset } from './shared/rules.ts'
+import type { Rule, Ruleset } from './shared/rules.ts'
+import { COLUMNS } from './model.ts'
 import type { BriefInput } from './model.ts'
+
+/** Read a parameter declared either at the top level or inside params.check. */
+function listParam(rule: Rule, key: string): string[] {
+  const check = rule.params.check
+  const nested =
+    typeof check === 'object' && check !== null && !Array.isArray(check)
+      ? (check as Record<string, unknown>)[key]
+      : undefined
+  for (const value of [rule.params[key], nested]) {
+    if (Array.isArray(value)) {
+      const out = value.filter((entry): entry is string => typeof entry === 'string')
+      if (out.length > 0) return out
+    }
+  }
+  return []
+}
 
 /** Options that come from the plugin configuration rather than the rule pack. */
 export interface CheckOptions {
@@ -239,12 +256,21 @@ function checkThreePartySignatures(context: RuleContext): void {
       : []
   const required = declared.length > 0 ? declared : fromCheck.length > 0 ? fromCheck : ['交底人', '被交底人', '专职安全员']
   const present = new Set(Object.keys(context.input.fields))
+  const providedByAlias = (party: string): boolean => {
+    for (const aliases of Object.values(COLUMNS)) {
+      const list = aliases as readonly string[]
+      if (!list.includes(party)) continue
+      if (list.some((alias) => present.has(alias))) return true
+      for (const key of present) if (list.some((alias) => key.startsWith(alias))) return true
+    }
+    return false
+  }
   const missing = required.filter((party) => {
     // A party counts as provided when its own column exists, or when a column
     // starting with its name does (forms write `工作负责人签名`).
     if (present.has(party)) return false
     for (const key of present) if (key.startsWith(party)) return false
-    return true
+    return !providedByAlias(party)
   })
   if (missing.length === 0) return
   context.add(
@@ -266,8 +292,11 @@ function checkThreePartySignatures(context: RuleContext): void {
 function checkContentThemes(context: RuleContext): void {
   const ruleId = 'SB-007'
   const rule = ruleById(context.ruleset, ruleId)
-  const terms = paramStrings(rule, 'terms', [])
-  const columns = paramStrings(rule, 'contentColumns', [])
+  const terms = listParam(rule, 'terms')
+  const contentColumns = listParam(rule, 'contentColumns')
+  // The shipped pack declares its reading scope as `inFields` inside params.check;
+  // `contentColumns` is the override name documented for deployments.
+  const columns = contentColumns.length > 0 ? contentColumns : listParam(rule, 'inFields')
   if (terms.length === 0) {
     context.skip(ruleId, '规则库未配置 terms，本条不执行')
     return
@@ -289,14 +318,14 @@ function checkContentThemes(context: RuleContext): void {
   )
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkRequiredFields,
-  checkSignatureClosure,
-  checkChronology,
-  checkTradeCoverage,
-  checkHeader,
-  checkThreePartySignatures,
-  checkContentThemes,
+const CHECKERS: readonly { id: string; run: (context: RuleContext) => void }[] = [
+  { id: 'SB-001', run: checkRequiredFields },
+  { id: 'SB-002', run: checkSignatureClosure },
+  { id: 'SB-003', run: checkChronology },
+  { id: 'SB-004', run: checkTradeCoverage },
+  { id: 'SB-005', run: checkHeader },
+  { id: 'SB-006', run: checkThreePartySignatures },
+  { id: 'SB-007', run: checkContentThemes },
 ]
 
 /**
@@ -326,7 +355,10 @@ export function runCheck(input: BriefInput, ruleset: Ruleset, options: CheckOpti
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  for (const checker of CHECKERS) {
+    if (disabled.has(checker.id) || (only.size > 0 && !only.has(checker.id))) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -336,11 +368,6 @@ export function runCheck(input: BriefInput, ruleset: Ruleset, options: CheckOpti
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
