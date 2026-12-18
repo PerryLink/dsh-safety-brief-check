@@ -6,13 +6,13 @@
 
 # dsh-safety-brief-check
 
-Versión actual `0.2.20`.
+Versión actual `0.2.21`.
 
 **Comprueba un registro de instrucción técnica de seguridad y obtiene la lista exacta de qué regla, qué columna, qué difiere y cómo corregirlo: el veredicto queda en manos del revisor.**
 
 Un plugin verificador de registros de instrucción para DeepSeek Harness: lee un registro (cabecera, listas de 被交底人 y de 签字, lista de 工种), aplica el paquete de reglas versionado que incluye (`SB-001`..`SB-007`) y solo enumera las diferencias que puede señalar dentro del material — nunca un veredicto de cumplimiento, nunca una atribución de responsabilidad.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
