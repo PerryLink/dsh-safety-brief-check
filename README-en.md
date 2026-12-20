@@ -6,7 +6,7 @@
 
 # dsh-safety-brief-check
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Check one safety technical briefing record and get back the exact "which rule, which column, what differs, how to fix it" list — the verdict stays with the reviewer.**
 
