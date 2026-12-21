@@ -6,7 +6,7 @@
 
 # dsh-safety-brief-check
 
-Versión actual `0.2.22`.
+Versión actual `0.2.23`.
 
 **Comprueba un registro de instrucción técnica de seguridad y obtiene la lista exacta de qué regla, qué columna, qué difiere y cómo corregirlo: el veredicto queda en manos del revisor.**
 
