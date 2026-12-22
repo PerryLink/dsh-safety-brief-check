@@ -1,6 +1,6 @@
 {
   "name": "dsh-safety-brief-check",
-  "version": "0.2.23",
+  "version": "0.2.24",
   "description": "DeepSeek Harness 安全技术交底记录离线核对插件，依据国务院令第 393 号、GB 50870 与 JGJ 59 校验签字闭环、交底日期与工种覆盖",
   "type": "module",
   "main": "lib/index.mjs",
