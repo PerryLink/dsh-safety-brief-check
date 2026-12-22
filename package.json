@@ -1,7 +1,7 @@
 {
   "name": "dsh-safety-brief-check",
   "version": "0.2.23",
-  "description": "安全技术交底记录要素齐备性与签字闭环核对（依据公开的安全生产法规与检查标准，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 安全技术交底记录离线核对插件，依据国务院令第 393 号、GB 50870 与 JGJ 59 校验签字闭环、交底日期与工种覆盖",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-safety-brief-check-tool-card-2026-12-13.png",
     "samples",
@@ -63,11 +64,12 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "cordis",
-    "safety",
-    "brief"
+    "safety-briefing",
+    "construction-safety",
+    "compliance",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
