@@ -39,12 +39,17 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 3. 验证安装并运行自带样例：
 
    ```sh
+   # macOS / Linux
    dsh --profile <name> --dump-config | grep 'dsh-safety-brief-check'
+   # Windows PowerShell
+   dsh --profile <name> --dump-config | Select-String 'dsh-safety-brief-check'
    pnpm install && pnpm run build
    node samples/quickstart/run.mjs --json
    ```
 
    自带样例（`samples/quickstart/input/SB-001-unsafe.json`）会返回 `{"tool":"safety_brief_check","issueCount":2,"summary":{"error":0,"warn":2,"info":0},"skippedCount":5}`。
+
+   **首跑对话示例**：*「用 `safety_brief_check` 核验 `samples/quickstart/input/SB-001-unsafe.json`，检查班前安全交底的签字覆盖与关键要素缺项。」*
 
 ![dsh-safety-brief-check 快速样例运行结果](docs/assets/quickstart.png)
 
@@ -130,6 +135,20 @@ pnpm install
 pnpm run check   # typecheck + test + check:citations + check:readmes + verify:self-contained + check:lockfile
 pnpm run build
 ```
+
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/SB-001-unsafe.json`，零准备直接可测)*
+
+
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/SB-001-unsafe.json`，零准备直接可测)*
+
 
 本项目基于 [Apache License 2.0](LICENSE) 开源。
 

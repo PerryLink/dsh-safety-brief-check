@@ -39,12 +39,17 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline re
 3. Verify installation and run the bundled sample:
 
    ```sh
+   # macOS / Linux
    dsh --profile <name> --dump-config | grep 'dsh-safety-brief-check'
+   # Windows PowerShell
+   dsh --profile <name> --dump-config | Select-String 'dsh-safety-brief-check'
    pnpm install && pnpm run build
    node samples/quickstart/run.mjs --json
    ```
 
    Running the sample (`samples/quickstart/input/SB-001-unsafe.json`) returns `{"tool":"safety_brief_check","issueCount":2,"summary":{"error":0,"warn":2,"info":0},"skippedCount":5}`.
+
+   **First-run chat prompt:** *"Run `safety_brief_check` on `samples/quickstart/input/SB-001-unsafe.json` to audit worker signature coverage and missing safety-briefing items."*
 
 ![dsh-safety-brief-check quickstart output](docs/assets/quickstart.png)
 
@@ -130,6 +135,20 @@ pnpm install
 pnpm run check   # typecheck + test + check:citations + check:readmes + verify:self-contained + check:lockfile
 pnpm run build
 ```
+
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/SB-001-unsafe.json`)*
+
+
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/SB-001-unsafe.json`)*
+
 
 Licensed under [Apache License 2.0](LICENSE).
 
