@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Safety brief record check",
-    "description": "Check one safety technical briefing record and get back the exact \"which rule, which column, what differs, how to fix it\" list — the verdict stays with the reviewer."
+    "description": "Check one safety technical briefing record and get back the exact \"which rule, which column, what differs, how to fix it\" list — the verdict stays with the reviewer.",
+    "detail": "docs/MARKET-en.md"
   }
 }
